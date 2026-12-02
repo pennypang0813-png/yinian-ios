@@ -1,0 +1,31 @@
+
+name: Build Yinian iOS Simulator
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build iOS Simulator App
+        run: |
+          xcodebuild \
+            -project Yinian.xcodeproj \
+            -scheme Yinian \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Upload Simulator App
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yinian-iOS-Simulator
+          path: build/Build/Products/Debug-iphonesimulator/Yinian.app
