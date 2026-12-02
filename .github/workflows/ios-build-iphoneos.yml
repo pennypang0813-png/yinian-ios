@@ -1,0 +1,43 @@
+name: Build Yinian iPhone IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build for a real iPhone (unsigned)
+        run: |
+          xcodebuild \
+            -project Yinian.xcodeproj \
+            -scheme Yinian \
+            -sdk iphoneos \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/package/Payload
+          ditto build/DerivedData/Build/Products/Release-iphoneos/Yinian.app build/package/Payload/Yinian.app
+          cd build/package
+          /usr/bin/zip -qry ../../Yinian-Unsigned.ipa Payload
+
+      - name: Upload unsigned iPhone IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yinian-iPhone-Unsigned-IPA
+          path: Yinian-Unsigned.ipa
+          if-no-files-found: error
