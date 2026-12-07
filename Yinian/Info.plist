@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+        <key>CFBundleIdentifier</key>
+        <string>com.pennypang.yinian</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
     <string>一念需要使用蓝牙连接大白牛计数戒指，以读取功课计数。</string>
     <key>UILaunchScreen</key>
