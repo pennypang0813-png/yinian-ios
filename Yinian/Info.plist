@@ -4,6 +4,8 @@
 <dict>
         <key>CFBundleIdentifier</key>
         <string>com.pennypang.yinian</string>
+<key>CFBundleExecutable</key>
+<string>Yinian</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
     <string>一念需要使用蓝牙连接大白牛计数戒指，以读取功课计数。</string>
     <key>UILaunchScreen</key>
